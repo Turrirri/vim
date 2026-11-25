@@ -1,8 +1,0 @@
-*.swp
-.git/
-backups/
-plugged/
-undodir/
-viminfo/
-vimswaps/
-view/
