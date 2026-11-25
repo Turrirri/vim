@@ -1,0 +1,12 @@
+let g:netrw_dirhistmax  =10
+let g:netrw_dirhistcnt =0
+let g:netrw_dirhist_0='/home/jhonny'
+let g:netrw_dirhist_9='/home/jhonny/.config/.vim'
+let g:netrw_dirhist_8='/home/jhonny/.config'
+let g:netrw_dirhist_7='/home/jhonny'
+let g:netrw_dirhist_6='/home/jhonny/.local'
+let g:netrw_dirhist_5='/home/jhonny/Documentos'
+let g:netrw_dirhist_4='/mnt/BACKUP/HOME/.config'
+let g:netrw_dirhist_3='/home/jhonny/build'
+let g:netrw_dirhist_2='/home/jhonny'
+let g:netrw_dirhist_1='/home/jhonny/.local/state'
