@@ -59,7 +59,7 @@ set smartcase
 set incsearch
 set hlsearch
 
-set scrolloff=8
+set scrolloff=3
 set sidescrolloff=8
 set signcolumn=yes
 set display+=lastline
@@ -204,7 +204,7 @@ call plug#end()
 let g:yazi_executable = 'yazi'
 
 " Enable opening multiple files (default: 1)
-let g:yazi_open_multiple = 0
+let g:yazi_open_multiple = 1
 
 " Replace netrw with yazi (default: 0)
 let g:yazi_replace_netrw = 0
@@ -251,6 +251,12 @@ let g:indentLine_char_list = ['┊', '¦', '┆', '│']
 let g:indentLine_setColors = 0
 " Enable all pyhton sintax features
 let g:python_enhanced_highlight_all = 1
+
+" =============================================================
+"    Cursor Blok en Normal y I-Bean en modo Insert
+
+let &t_SI = "\e[6 q"
+let &t_EI = "\e[2 q"
 
 " ============================================================================
 " 10. LEADER
@@ -328,7 +334,8 @@ nnoremap <leader>fr :FZFMru<CR>
 nnoremap <leader>fv :vimgrep /<C-r><C-w>/gj **/*<CR>
 
 " Yazi
-nnoremap <leader>n :YaziCwd<CR>
+nnoremap <leader>y :YaziCwd<CR>
+nnoremap <leader>n :Lexplore<CR>
 
 " NERDTree
 "nnoremap <leader>n :NERDTreeToggle<CR>
@@ -599,20 +606,20 @@ let g:which_key_map = {}
 
 let g:which_key_map.b = {
       \ 'name' : '+buffers',
-      \ 'd' : [',bd', 'borrar buffer'],
-      \ 'f' : [',bf', 'lista de buffers'],
-      \ 'n' : [',bn', 'siguiente buffer'],
-      \ 'p' : [',bp', 'buffer anterior'],
+      \ 'd' : [';bd', 'borrar buffer'],
+      \ 'f' : [';bf', 'lista de buffers'],
+      \ 'n' : [';bn', 'siguiente buffer'],
+      \ 'p' : [';bp', 'buffer anterior'],
       \ 'F' : [',bF', 'primer buffer'],
-      \ 'l' : [',bl', 'último buffer'],
+      \ 'l' : [';bl', 'último buffer'],
       \ }
 
 let g:which_key_map.f = {
       \ 'name' : '+find',
-      \ 'f' : [',ff', 'buscar archivos'],
-      \ 'g' : [',fg', 'grep (ripgrep)'],
-      \ 'r' : [',fr', 'archivos recientes'],
-      \ 'v' : [',fv', 'vimgrep palabra'],
+      \ 'f' : [';ff', 'buscar archivos'],
+      \ 'g' : [';fg', 'grep (ripgrep)'],
+      \ 'r' : [';fr', 'archivos recientes'],
+      \ 'v' : [';fv', 'vimgrep palabra'],
       \ }
 
 let g:which_key_map.l = {
@@ -640,7 +647,8 @@ let g:which_key_map.t = {
       \ 't' : [',tt', 'terminal'],
       \ }
 
-let g:which_key_map.n = [',n', 'explorador Yazi (cwd)']
+let g:which_key_map.y = [',y', 'explorador Yazi (cwd)']
+let g:which_key_map.n = [',n', 'explorador  (cwd)']
 let g:which_key_map.w = [',w', 'guardar como root']
 
 call which_key#register(',', 'g:which_key_map')
